@@ -10,10 +10,10 @@ date-released: 2026-12-23
 license: MIT
 repository-code: "https://github.com/alan61503/MedSync"
 keywords:
-  - osteoporosis
-  - knee radiograph
-  - explainable artificial intelligence
-  - attribution methods
+  - dataset audit
   - shortcut learning
   - data leakage
-  - dataset audit
+  - osteoporosis
+  - knee radiograph
+  - attribution methods
+  - explainable artificial intelligence

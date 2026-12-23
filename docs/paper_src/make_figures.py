@@ -159,7 +159,7 @@ def fig_pipeline() -> None:
          "Overview of the proposed audit protocol. Stage 1 screens the images for duplicates with a difference hash "
          "and removes groups with conflicting labels; Stage 2 estimates performance with cross-validation grouped by "
          "duplicate cluster against a baseline that sees only the confounding variable c; Stage 3 tests each attribution "
-         "method for sanity and faithfulness (plausibility is reported but not used for selection); Stage 4 checks the "
+         "method for sanity and faithfulness (plausibility is shown for context only and plays no part in selection); Stage 4 checks the "
          "retained methods against a cue planted in one class, comparing their pointing hit rate with that of a model "
          "trained without the cue. Every stage contributes to the output.", {})
 
@@ -298,8 +298,8 @@ def fig_protocol() -> None:
     nums["baselines"] = {"majority_all_239": round(base["majority_accuracy_all"] * 100, 1),
                          "majority_curated_210": round(base["majority_accuracy_clean"] * 100, 1), "age_only": round(age, 1)}
     save(fig, "protocol_comparison.png", FULL,
-         f"Three-class accuracy of the four original networks under the three evaluation arms. Arm A, the published "
-         f"protocol: best-epoch accuracy on a random 12-image validation split, one dot per split (20 splits; "
+         f"Three-class accuracy of each network from the original study in evaluation arms A, B and C. Arm A, the published "
+         f"protocol: best-epoch accuracy when 12 randomly chosen images form the validation set, one dot per split (20 splits; "
          f"{pct(a_rng[0])}% to {pct(a_rng[1])}%), with the black bar marking the mean ({nums['alexnet']['A_mean']}% for AlexNet, "
          f"{nums['vgg16']['A_mean']}% for the other three networks). Arm B, image-level five-fold cross-validation on all 239 "
          f"images, and arm C, grouped five-fold cross-validation on the 210 curated images, with stratified bootstrap 95% "
@@ -395,11 +395,11 @@ def fig_trust() -> None:
             "abs_rho_above_0.5": {m: int((R[m] > 0.5).sum()) for m in R}, "examples_E": ex}
     g, i, o = "grad_cam", "integrated_gradients", "occlusion"
     save(fig, "trust_tests.png", FULL,
-         f"Per-image results of the three trust tests for ResNet-50 on the primary task under grouped cross-validation. "
+         f"Per-image trust-test results of the ResNet-50 fold models (normal versus osteoporosis, grouped cross-validation). "
          f"(a) Bone enrichment E (n = {len(E[g])}); the dotted line marks chance (E = 1). (b) Faithfulness Δ = AUC_ins − "
          f"AUC_del (n = {len(D[g])}); the dotted line marks no effect (Δ = 0), and the grey box shows a random pixel "
          f"ordering for reference (mean Δ = {D['random'].mean():.3f}, against {D[i].mean():.3f} for Integrated Gradients). "
-         f"(c) Absolute Spearman correlation between the maps of the trained and randomised models (n = {len(R[g])}); the "
+         f"(c) Absolute Spearman rank correlation of each image's map before versus after weight randomisation (n = {len(R[g])}); the "
          f"dotted line marks ρ_max = 0.5, which the retention rule applies to the mean, not to single images. Boxes show the "
          f"median and interquartile range (whiskers 1.5 × IQR), dots individual images and white diamonds the means given "
          f"in Table IV (E: {E[g].mean():.2f}, {E[i].mean():.2f}, {E[o].mean():.2f}; Δ: {D[g].mean():.3f}, {D[i].mean():.3f}, "
@@ -480,7 +480,7 @@ def fig_cues() -> None:
             "zoom_region_xy_256": [zx, zy, zs], "cues": changed}
     save(fig, "planted_cues.png", FULL,
          f"The three planted cues on one osteoporosis radiograph of the study cohort ({sid}). Top: the 224-pixel network "
-         f"input without a cue and with the marker (24 × 24-pixel white square), faint (32 × 32-pixel patch raised by 16 "
+         f"input without a cue and with the marker (24 × 24-pixel white square), faint (32 × 32-pixel patch brightened by 16 "
          f"grey levels) and texture (32 × 32-pixel pattern of ±8 grey levels; the code's 2-pixel 'checkerboard', "
          f"((i + j) div 2) mod 2, forms diagonal stripes 2 pixels wide) cues, all clipped to 0–255; the yellow "
          f"square outlines the cue (dashed: where the cue would be placed) and the dotted white square the zoomed region. "
@@ -588,7 +588,7 @@ def fig_detection() -> None:
     f2 = lambda d: f"{d['mean']:.2f} ± {d['sd']:.2f}"
     g, i, o = "grad_cam", "integrated_gradients", "occlusion"
     save(fig, "detection_rates.png", FULL,
-         f"Pointing hit rate of each attribution method for each planted cue, mean ± SD over three training runs (filled "
+         f"Pointing hit rate per attribution method and cue, averaged over the three training runs (mean ± SD; filled "
          f"markers with error bars; small dots are the single runs), compared with the same images and cue positions explained "
          f"by a model trained without the cue (hollow markers, mean over the three runs). (a) All {len(pos_ids)} osteoporosis "
          f"images per run, cues in the order of Table V. Marker: Grad-CAM {f2(h['marker'][g])}, Integrated Gradients "

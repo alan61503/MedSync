@@ -56,7 +56,7 @@ Every image's decision is recorded in `cohort_manifest.csv` (with MD5 and hash);
 - **Models.** ImageNet-pretrained ResNet-50 (torchvision `IMAGENET1K_V2`), final layer → 2 classes. Input: grayscale,
   bilinear resize 256, centre crop 224, replicated to 3 channels, ImageNet normalisation. Training augmentation:
   random resized crop (0.7–1.0), horizontal flip, ±10° rotation, ±10% brightness/contrast.
-  AdamW (lr 1e-4, wd 1e-4), batch 16, cosine schedule, class-weighted cross-entropy, **20 fixed epochs, no
+  AdamW (lr 1e-4, wd 1e-4), batch 16, cosine learning-rate decay, cross-entropy with class weights, **20 fixed epochs, no
   early stopping or checkpoint selection**.
 - **Comparators.** App's deployed hybrid (0.7 × ResNet + 0.3 × radiometric rule); radiometric rule alone (no training);
   radiometric features + logistic regression; **age-only logistic regression** (confounding reference, no image).
@@ -101,7 +101,7 @@ A 2026-10 search found no public knee-osteoporosis model with downloadable weigh
 Wani & Arora data (models with released weights were trained on that same dataset, so they cannot be evaluated on it
 without leakage). As the most data-efficient alternative, the open biomedical foundation model **BiomedCLIP**
 (`microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224`) was evaluated on the same cohorts and folds:
-zero-shot with pre-specified text prompts (no training), and as a frozen encoder with a logistic-regression probe
+zero-shot with pre-specified text prompts (no training), and as a fixed feature extractor feeding a logistic-regression probe
 fitted on training folds only. It did not outperform the fine-tuned ResNet-50 (see `RESULTS_SUMMARY.md`).
 
 Caveats: the bone mask is a documented heuristic, not a validated segmentation. With bone-only input, Integrated

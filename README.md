@@ -205,7 +205,7 @@ reproduction, robustness and planted-cue experiments were written before those e
 | `cv_normal_vs_osteoporosis_bone/` | bone-mask ablation |
 | `cv_osteopenia_vs_osteoporosis/` | secondary task |
 | `foundation_biomedclip_*/` | BiomedCLIP zero-shot and linear-probe results |
-| `reproduction_study/` | the four original networks under the published protocol, image-level and grouped CV, and the imbalance remedies |
+| `reproduction_study/` | retraining of the original study's networks with its 95:5 protocol, image-level and grouped CV, and the class-imbalance remedies |
 | `shortcut_study/` | planted-cue study, primary run and two repeats |
 
 `cv_normal_vs_osteoporosis/cohort_manifest.csv` lists every released image with its MD5 checksum, difference hash,
