@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or its saved results, please cite it as below."
+title: "MedSync: osteoporosis detection from knee radiographs with an audit of shortcut learning, data leakage and attribution methods"
+type: software
+authors:
+  - given-names: "Alan Chris"
+    family-names: "D'silva"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/alan61503/MedSync"
+keywords:
+  - osteoporosis
+  - knee radiograph
+  - explainable artificial intelligence
+  - attribution methods
+  - shortcut learning
+  - data leakage
+  - dataset audit

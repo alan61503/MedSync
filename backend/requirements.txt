@@ -1,0 +1,24 @@
+# --- App (Flask API) ---
+flask>=3.0
+flask-cors>=4.0
+requests>=2.31
+truststore>=0.9  # TLS via the OS trust store (works behind HTTPS-inspecting antivirus)
+
+# --- Imaging / ML ---
+# torch/torchvision may need platform-specific wheels: see https://pytorch.org
+torch>=2.3
+torchvision>=0.18
+numpy>=1.26
+pillow>=10.0
+scipy>=1.11
+scikit-image>=0.22
+matplotlib>=3.8
+
+# --- Research pipeline & tests ---
+scikit-learn>=1.4
+pandas>=2.0
+openpyxl>=3.1  # reads the dataset's patient details.xlsx
+pytest>=8.0
+
+# Optional: foundation-model comparison (backend/research/foundation_eval.py)
+# open_clip_torch>=3.0  transformers>=5.0

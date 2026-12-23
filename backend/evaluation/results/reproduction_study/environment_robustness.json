@@ -1,0 +1,29 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "numpy": "2.4.6",
+  "cuda": "Tesla T4",
+  "configs": {
+    "weighted": {
+      "weighted_loss": true,
+      "balanced_sampler": false,
+      "epochs": 10,
+      "head_lr": null
+    },
+    "balanced": {
+      "weighted_loss": false,
+      "balanced_sampler": true,
+      "epochs": 10,
+      "head_lr": null
+    },
+    "long": {
+      "weighted_loss": true,
+      "balanced_sampler": false,
+      "epochs": 30,
+      "head_lr": 0.001
+    }
+  },
+  "smoke": false
+}

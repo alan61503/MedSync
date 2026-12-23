@@ -1,0 +1,12 @@
+{
+  "path": "backend/models/resnet50_real_normal_vs_osteoporosis.pt",
+  "sha256": "fdaa2d89c194269e4435411a2915031a3a26639c744307eab6edb907cbf4c50c",
+  "architecture": "torchvision resnet50, fc -> Linear(2048, 2); class 1 = osteoporosis",
+  "preprocessing": "grayscale, bilinear resize 256, center crop 224, replicate to 3 channels, ImageNet mean/std",
+  "input_mode": "full",
+  "load_size": 256,
+  "input_size": 224,
+  "trained_on": "73 images (all included cohort images)",
+  "task": "normal_vs_osteoporosis",
+  "results_dir": "backend/evaluation/results/cv_normal_vs_osteoporosis"
+}

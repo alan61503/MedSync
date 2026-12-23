@@ -1,0 +1,122 @@
+device=cuda Tesla T4 | 239 images | 120 runs
+[1/120] alexnet arm A seed0: saved (11.4s) best-epoch acc 0.75
+[2/120] alexnet arm A seed1: saved (8.1s) best-epoch acc 0.42
+[3/120] alexnet arm A seed2: saved (6.9s) best-epoch acc 0.58
+[4/120] alexnet arm A seed3: saved (7.9s) best-epoch acc 0.67
+[5/120] alexnet arm A seed4: saved (7.0s) best-epoch acc 0.67
+[6/120] alexnet arm A seed5: saved (8.2s) best-epoch acc 0.92
+[7/120] alexnet arm A seed6: saved (7.1s) best-epoch acc 0.58
+[8/120] alexnet arm A seed7: saved (7.8s) best-epoch acc 0.67
+[9/120] alexnet arm A seed8: saved (7.3s) best-epoch acc 0.58
+[10/120] alexnet arm A seed9: saved (7.8s) best-epoch acc 0.75
+[11/120] alexnet arm A seed10: saved (7.7s) best-epoch acc 0.83
+[12/120] alexnet arm A seed11: saved (7.5s) best-epoch acc 0.92
+[13/120] alexnet arm A seed12: saved (7.9s) best-epoch acc 0.58
+[14/120] alexnet arm A seed13: saved (7.2s) best-epoch acc 0.58
+[15/120] alexnet arm A seed14: saved (8.1s) best-epoch acc 0.75
+[16/120] alexnet arm A seed15: saved (7.0s) best-epoch acc 0.67
+[17/120] alexnet arm A seed16: saved (8.3s) best-epoch acc 0.67
+[18/120] alexnet arm A seed17: saved (7.1s) best-epoch acc 0.58
+[19/120] alexnet arm A seed18: saved (8.3s) best-epoch acc 0.75
+[20/120] alexnet arm A seed19: saved (7.1s) best-epoch acc 0.67
+[21/120] alexnet arm B fold0: saved (7.0s)
+[22/120] alexnet arm B fold1: saved (5.7s)
+[23/120] alexnet arm B fold2: saved (6.9s)
+[24/120] alexnet arm B fold3: saved (5.8s)
+[25/120] alexnet arm B fold4: saved (6.2s)
+[26/120] alexnet arm C fold0: saved (6.1s)
+[27/120] alexnet arm C fold1: saved (5.3s)
+[28/120] alexnet arm C fold2: saved (6.3s)
+[29/120] alexnet arm C fold3: saved (5.3s)
+[30/120] alexnet arm C fold4: saved (5.6s)
+[31/120] vgg16 arm A seed0: saved (55.1s) best-epoch acc 0.75
+[32/120] vgg16 arm A seed1: saved (44.9s) best-epoch acc 0.42
+[33/120] vgg16 arm A seed2: saved (44.9s) best-epoch acc 0.58
+[34/120] vgg16 arm A seed3: saved (44.3s) best-epoch acc 0.67
+[35/120] vgg16 arm A seed4: saved (44.9s) best-epoch acc 0.67
+[36/120] vgg16 arm A seed5: saved (44.9s) best-epoch acc 0.92
+[37/120] vgg16 arm A seed6: saved (45.0s) best-epoch acc 0.58
+[38/120] vgg16 arm A seed7: saved (45.1s) best-epoch acc 0.67
+[39/120] vgg16 arm A seed8: saved (45.7s) best-epoch acc 0.58
+[40/120] vgg16 arm A seed9: saved (44.9s) best-epoch acc 0.75
+[41/120] vgg16 arm A seed10: saved (44.8s) best-epoch acc 0.75
+[42/120] vgg16 arm A seed11: saved (45.0s) best-epoch acc 0.92
+[43/120] vgg16 arm A seed12: saved (45.0s) best-epoch acc 0.58
+[44/120] vgg16 arm A seed13: saved (45.7s) best-epoch acc 0.58
+[45/120] vgg16 arm A seed14: saved (45.1s) best-epoch acc 0.75
+[46/120] vgg16 arm A seed15: saved (44.8s) best-epoch acc 0.67
+[47/120] vgg16 arm A seed16: saved (45.0s) best-epoch acc 0.67
+[48/120] vgg16 arm A seed17: saved (45.0s) best-epoch acc 0.58
+[49/120] vgg16 arm A seed18: saved (45.8s) best-epoch acc 0.75
+[50/120] vgg16 arm A seed19: saved (44.9s) best-epoch acc 0.67
+[51/120] vgg16 arm B fold0: saved (36.9s)
+[52/120] vgg16 arm B fold1: saved (37.7s)
+[53/120] vgg16 arm B fold2: saved (37.0s)
+[54/120] vgg16 arm B fold3: saved (37.1s)
+[55/120] vgg16 arm B fold4: saved (37.9s)
+[56/120] vgg16 arm C fold0: saved (33.3s)
+[57/120] vgg16 arm C fold1: saved (33.3s)
+[58/120] vgg16 arm C fold2: saved (33.5s)
+[59/120] vgg16 arm C fold3: saved (33.2s)
+[60/120] vgg16 arm C fold4: saved (33.9s)
+[61/120] vgg19 arm A seed0: saved (58.2s) best-epoch acc 0.75
+[62/120] vgg19 arm A seed1: saved (51.1s) best-epoch acc 0.42
+[63/120] vgg19 arm A seed2: saved (52.7s) best-epoch acc 0.58
+[64/120] vgg19 arm A seed3: saved (51.9s) best-epoch acc 0.67
+[65/120] vgg19 arm A seed4: saved (52.4s) best-epoch acc 0.67
+[66/120] vgg19 arm A seed5: saved (51.9s) best-epoch acc 0.92
+[67/120] vgg19 arm A seed6: saved (51.8s) best-epoch acc 0.58
+[68/120] vgg19 arm A seed7: saved (52.5s) best-epoch acc 0.67
+[69/120] vgg19 arm A seed8: saved (51.8s) best-epoch acc 0.58
+[70/120] vgg19 arm A seed9: saved (51.5s) best-epoch acc 0.75
+[71/120] vgg19 arm A seed10: saved (52.2s) best-epoch acc 0.75
+[72/120] vgg19 arm A seed11: saved (51.7s) best-epoch acc 0.92
+[73/120] vgg19 arm A seed12: saved (51.7s) best-epoch acc 0.58
+[74/120] vgg19 arm A seed13: saved (52.5s) best-epoch acc 0.58
+[75/120] vgg19 arm A seed14: saved (51.5s) best-epoch acc 0.75
+[76/120] vgg19 arm A seed15: saved (52.0s) best-epoch acc 0.67
+[77/120] vgg19 arm A seed16: saved (52.4s) best-epoch acc 0.67
+[78/120] vgg19 arm A seed17: saved (51.9s) best-epoch acc 0.58
+[79/120] vgg19 arm A seed18: saved (51.8s) best-epoch acc 0.75
+[80/120] vgg19 arm A seed19: saved (52.3s) best-epoch acc 0.67
+[81/120] vgg19 arm B fold0: saved (42.3s)
+[82/120] vgg19 arm B fold1: saved (42.6s)
+[83/120] vgg19 arm B fold2: saved (42.4s)
+[84/120] vgg19 arm B fold3: saved (42.9s)
+[85/120] vgg19 arm B fold4: saved (42.5s)
+[86/120] vgg19 arm C fold0: saved (38.6s)
+[87/120] vgg19 arm C fold1: saved (38.3s)
+[88/120] vgg19 arm C fold2: saved (38.3s)
+[89/120] vgg19 arm C fold3: saved (39.1s)
+[90/120] vgg19 arm C fold4: saved (38.6s)
+[91/120] resnet50 arm A seed0: saved (29.0s) best-epoch acc 0.75
+[92/120] resnet50 arm A seed1: saved (28.3s) best-epoch acc 0.42
+[93/120] resnet50 arm A seed2: saved (28.5s) best-epoch acc 0.58
+[94/120] resnet50 arm A seed3: saved (28.4s) best-epoch acc 0.67
+[95/120] resnet50 arm A seed4: saved (28.3s) best-epoch acc 0.67
+[96/120] resnet50 arm A seed5: saved (28.6s) best-epoch acc 0.92
+[97/120] resnet50 arm A seed6: saved (28.4s) best-epoch acc 0.58
+[98/120] resnet50 arm A seed7: saved (28.2s) best-epoch acc 0.67
+[99/120] resnet50 arm A seed8: saved (28.2s) best-epoch acc 0.58
+[100/120] resnet50 arm A seed9: saved (28.4s) best-epoch acc 0.75
+[101/120] resnet50 arm A seed10: saved (28.5s) best-epoch acc 0.75
+[102/120] resnet50 arm A seed11: saved (28.2s) best-epoch acc 0.92
+[103/120] resnet50 arm A seed12: saved (28.5s) best-epoch acc 0.58
+[104/120] resnet50 arm A seed13: saved (28.5s) best-epoch acc 0.58
+[105/120] resnet50 arm A seed14: saved (28.3s) best-epoch acc 0.75
+[106/120] resnet50 arm A seed15: saved (28.3s) best-epoch acc 0.67
+[107/120] resnet50 arm A seed16: saved (28.2s) best-epoch acc 0.67
+[108/120] resnet50 arm A seed17: saved (28.4s) best-epoch acc 0.58
+[109/120] resnet50 arm A seed18: saved (28.5s) best-epoch acc 0.75
+[110/120] resnet50 arm A seed19: saved (28.2s) best-epoch acc 0.67
+[111/120] resnet50 arm B fold0: saved (23.4s)
+[112/120] resnet50 arm B fold1: saved (23.3s)
+[113/120] resnet50 arm B fold2: saved (23.2s)
+[114/120] resnet50 arm B fold3: saved (23.4s)
+[115/120] resnet50 arm B fold4: saved (23.3s)
+[116/120] resnet50 arm C fold0: saved (20.6s)
+[117/120] resnet50 arm C fold1: saved (20.8s)
+[118/120] resnet50 arm C fold2: saved (20.7s)
+[119/120] resnet50 arm C fold3: saved (20.6s)
+[120/120] resnet50 arm C fold4: saved (20.7s)
+run complete

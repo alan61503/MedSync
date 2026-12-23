@@ -1,0 +1,9 @@
+# Normalise line endings in the repository
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pt binary
+*.xlsx binary

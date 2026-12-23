@@ -1,0 +1,673 @@
+{
+  "study": "normal_vs_osteoporosis (full image input), real knee radiographs, stratified group k-fold CV",
+  "task": "normal_vs_osteoporosis",
+  "smoke_test": false,
+  "threshold": 0.5,
+  "hyperparameters": {
+    "folds": 5,
+    "seed": 42,
+    "repeats": 3,
+    "epochs": 20,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "load_size": 256,
+    "input_size": 224,
+    "weights": "IMAGENET1K_V2",
+    "input_mode": "full"
+  },
+  "cohort": {
+    "dataset": "Wani & Arora, Osteoporosis Knee X-ray dataset (real radiographs only)",
+    "flow": {
+      "source_images": 239,
+      "by_status": {
+        "excluded_label_conflict": 15,
+        "included": 73,
+        "excluded_duplicate": 14,
+        "excluded_not_in_task": 137
+      },
+      "by_source_class": {
+        "normal": {
+          "excluded_label_conflict": 3,
+          "included": 30,
+          "excluded_duplicate": 3
+        },
+        "osteopenia": {
+          "excluded_not_in_task": 137,
+          "excluded_label_conflict": 7,
+          "excluded_duplicate": 10
+        },
+        "osteoporosis": {
+          "included": 43,
+          "excluded_label_conflict": 5,
+          "excluded_duplicate": 1
+        }
+      }
+    },
+    "n_included": 73,
+    "table_one": {
+      "normal": {
+        "n": 30,
+        "age_mean": 33.63333333333333,
+        "age_sd": 7.092897532200705,
+        "age_min": 23.0,
+        "age_max": 49.0,
+        "female_n": 17,
+        "t_score_mean": -0.637,
+        "t_score_sd": 0.19837529740542206,
+        "t_score_min": -0.97,
+        "t_score_max": -0.16
+      },
+      "osteoporosis": {
+        "n": 43,
+        "age_mean": 64.27906976744185,
+        "age_sd": 11.946957336085816,
+        "age_min": 17.0,
+        "age_max": 107.0,
+        "female_n": 16,
+        "t_score_mean": -2.677441860465116,
+        "t_score_sd": 0.15991207440125782,
+        "t_score_min": -2.99,
+        "t_score_max": -2.5
+      }
+    },
+    "manifest_sha256": "29845fc419f3d00db2dc26c25e9c3c4ed14103f782468fae150233dfef76e596"
+  },
+  "results": {
+    "pooled": {
+      "resnet50_finetuned": {
+        "metrics": {
+          "n": 73,
+          "auc": 0.5635658914728682,
+          "accuracy": 0.6164383561643836,
+          "balanced_accuracy": 0.5786821705426356,
+          "sensitivity": 0.7906976744186046,
+          "specificity": 0.36666666666666664,
+          "ppv": 0.6415094339622641,
+          "npv": 0.55,
+          "f1": 0.7083333333333334,
+          "brier": 0.2477368508468557,
+          "tp": 34,
+          "tn": 11,
+          "fp": 19,
+          "fn": 9
+        },
+        "ci95": {
+          "auc": [
+            0.4263565891472868,
+            0.7038953488372092
+          ],
+          "accuracy": [
+            0.5205479452054794,
+            0.7123287671232876
+          ],
+          "balanced_accuracy": [
+            0.477093023255814,
+            0.6802325581395349
+          ],
+          "sensitivity": [
+            0.6744186046511628,
+            0.9069767441860465
+          ],
+          "specificity": [
+            0.2,
+            0.5333333333333333
+          ],
+          "ppv": [
+            0.5740079365079365,
+            0.7142857142857143
+          ],
+          "npv": [
+            0.36363636363636365,
+            0.7368421052631579
+          ],
+          "f1": [
+            0.6249663978494624,
+            0.7835051546391752
+          ],
+          "brier": [
+            0.21225960070299935,
+            0.2842464756686176
+          ]
+        }
+      },
+      "hybrid_deployed": {
+        "metrics": {
+          "n": 73,
+          "auc": 0.5883720930232558,
+          "accuracy": 0.5616438356164384,
+          "balanced_accuracy": 0.5523255813953488,
+          "sensitivity": 0.6046511627906976,
+          "specificity": 0.5,
+          "ppv": 0.6341463414634146,
+          "npv": 0.46875,
+          "f1": 0.6190476190476191,
+          "brier": 0.24559501426634037,
+          "tp": 26,
+          "tn": 15,
+          "fp": 15,
+          "fn": 17
+        },
+        "ci95": {
+          "auc": [
+            0.4526937984496124,
+            0.7209302325581395
+          ],
+          "accuracy": [
+            0.4383561643835616,
+            0.6712328767123288
+          ],
+          "balanced_accuracy": [
+            0.4375968992248062,
+            0.662015503875969
+          ],
+          "sensitivity": [
+            0.46511627906976744,
+            0.7441860465116279
+          ],
+          "specificity": [
+            0.3333333333333333,
+            0.6666666666666666
+          ],
+          "ppv": [
+            0.53328125,
+            0.7368421052631579
+          ],
+          "npv": [
+            0.34208921694480104,
+            0.6
+          ],
+          "f1": [
+            0.5,
+            0.7209302325581395
+          ],
+          "brier": [
+            0.2191689174970188,
+            0.2732213497143757
+          ]
+        }
+      },
+      "radiometric_rule": {
+        "metrics": {
+          "n": 73,
+          "auc": 0.5465116279069768,
+          "accuracy": 0.4246575342465753,
+          "balanced_accuracy": 0.5015503875968992,
+          "sensitivity": 0.06976744186046512,
+          "specificity": 0.9333333333333333,
+          "ppv": 0.6,
+          "npv": 0.4117647058823529,
+          "f1": 0.125,
+          "brier": 0.2991253880485173,
+          "tp": 3,
+          "tn": 28,
+          "fp": 2,
+          "fn": 40
+        },
+        "ci95": {
+          "auc": [
+            0.39765503875968994,
+            0.6813953488372093
+          ],
+          "accuracy": [
+            0.3698630136986301,
+            0.4794520547945205
+          ],
+          "balanced_accuracy": [
+            0.43992248062015504,
+            0.5581395348837209
+          ],
+          "sensitivity": [
+            0.0,
+            0.16279069767441862
+          ],
+          "specificity": [
+            0.8333333333333334,
+            1.0
+          ],
+          "ppv": [
+            0.0,
+            1.0
+          ],
+          "npv": [
+            0.3787878787878788,
+            0.4411764705882353
+          ],
+          "f1": [
+            0.0,
+            0.2642779390420893
+          ],
+          "brier": [
+            0.2742971297164461,
+            0.32456940046911287
+          ]
+        }
+      },
+      "radiometric_logreg": {
+        "metrics": {
+          "n": 73,
+          "auc": 0.5984496124031008,
+          "accuracy": 0.6027397260273972,
+          "balanced_accuracy": 0.5872093023255813,
+          "sensitivity": 0.6744186046511628,
+          "specificity": 0.5,
+          "ppv": 0.6590909090909091,
+          "npv": 0.5172413793103449,
+          "f1": 0.6666666666666666,
+          "brier": 0.2521625773391123,
+          "tp": 29,
+          "tn": 15,
+          "fp": 15,
+          "fn": 14
+        },
+        "ci95": {
+          "auc": [
+            0.45581395348837206,
+            0.7302519379844961
+          ],
+          "accuracy": [
+            0.4794520547945205,
+            0.7123287671232876
+          ],
+          "balanced_accuracy": [
+            0.4674031007751938,
+            0.7054263565891472
+          ],
+          "sensitivity": [
+            0.5348837209302325,
+            0.813953488372093
+          ],
+          "specificity": [
+            0.3,
+            0.6666666666666666
+          ],
+          "ppv": [
+            0.5609047078842883,
+            0.7608695652173914
+          ],
+          "npv": [
+            0.36837719298245614,
+            0.6666666666666666
+          ],
+          "f1": [
+            0.5609756097560976,
+            0.7659574468085106
+          ],
+          "brier": [
+            0.22049827317251283,
+            0.28690182752793797
+          ]
+        }
+      },
+      "age_logreg": {
+        "metrics": {
+          "n": 73,
+          "auc": 0.9767441860465116,
+          "accuracy": 0.9726027397260274,
+          "balanced_accuracy": 0.9717054263565892,
+          "sensitivity": 0.9767441860465116,
+          "specificity": 0.9666666666666667,
+          "ppv": 0.9767441860465116,
+          "npv": 0.9666666666666667,
+          "f1": 0.9767441860465116,
+          "brier": 0.04420538332493021,
+          "tp": 42,
+          "tn": 29,
+          "fp": 1,
+          "fn": 1
+        },
+        "ci95": {
+          "auc": [
+            0.9302325581395348,
+            1.0
+          ],
+          "accuracy": [
+            0.9315068493150684,
+            1.0
+          ],
+          "balanced_accuracy": [
+            0.9267441860465117,
+            1.0
+          ],
+          "sensitivity": [
+            0.9302325581395349,
+            1.0
+          ],
+          "specificity": [
+            0.9,
+            1.0
+          ],
+          "ppv": [
+            0.9318181818181818,
+            1.0
+          ],
+          "npv": [
+            0.9031451612903225,
+            1.0
+          ],
+          "f1": [
+            0.9411764705882353,
+            1.0
+          ],
+          "brier": [
+            0.021587802903391545,
+            0.07674315011734859
+          ]
+        }
+      }
+    },
+    "per_fold": {
+      "resnet50_finetuned": {
+        "auc": [
+          0.6481481481481481,
+          0.537037037037037,
+          0.35185185185185186,
+          0.7916666666666667,
+          0.5625
+        ],
+        "auc_mean": 0.5782407407407407,
+        "auc_sd": 0.16096204257376923
+      },
+      "hybrid_deployed": {
+        "auc": [
+          0.5925925925925926,
+          0.5740740740740741,
+          0.42592592592592593,
+          0.9375,
+          0.75
+        ],
+        "auc_mean": 0.6560185185185186,
+        "auc_sd": 0.19477210047855553
+      },
+      "radiometric_rule": {
+        "auc": [
+          0.3703703703703704,
+          0.8518518518518519,
+          0.42592592592592593,
+          0.5416666666666667,
+          0.625
+        ],
+        "auc_mean": 0.562962962962963,
+        "auc_sd": 0.1894927258268492
+      },
+      "radiometric_logreg": {
+        "auc": [
+          0.5185185185185185,
+          0.6666666666666666,
+          0.5,
+          0.7708333333333334,
+          0.7708333333333333
+        ],
+        "auc_mean": 0.6453703703703704,
+        "auc_sd": 0.13149085451723827
+      },
+      "age_logreg": {
+        "auc": [
+          1.0,
+          1.0,
+          0.888888888888889,
+          1.0,
+          1.0
+        ],
+        "auc_mean": 0.9777777777777779,
+        "auc_sd": 0.0496903994999953
+      }
+    },
+    "repeats": {
+      "resnet50_finetuned": {
+        "seeds": [
+          42,
+          1042,
+          2042
+        ],
+        "auc": [
+          0.5635658914728682,
+          0.603875968992248,
+          0.5581395348837209
+        ],
+        "auc_mean": 0.5751937984496124,
+        "auc_min": 0.5581395348837209,
+        "auc_max": 0.603875968992248
+      },
+      "hybrid_deployed": {
+        "seeds": [
+          42,
+          1042,
+          2042
+        ],
+        "auc": [
+          0.5883720930232558,
+          0.5984496124031008,
+          0.5976744186046511
+        ],
+        "auc_mean": 0.5948320413436692,
+        "auc_min": 0.5883720930232558,
+        "auc_max": 0.5984496124031008
+      },
+      "radiometric_rule": {
+        "seeds": [
+          42,
+          1042,
+          2042
+        ],
+        "auc": [
+          0.5465116279069768,
+          0.5465116279069768,
+          0.5465116279069768
+        ],
+        "auc_mean": 0.5465116279069768,
+        "auc_min": 0.5465116279069768,
+        "auc_max": 0.5465116279069768
+      },
+      "radiometric_logreg": {
+        "seeds": [
+          42,
+          1042,
+          2042
+        ],
+        "auc": [
+          0.5984496124031008,
+          0.6310077519379844,
+          0.6325581395348837
+        ],
+        "auc_mean": 0.6206718346253229,
+        "auc_min": 0.5984496124031008,
+        "auc_max": 0.6325581395348837
+      },
+      "age_logreg": {
+        "seeds": [
+          42,
+          1042,
+          2042
+        ],
+        "auc": [
+          0.9767441860465116,
+          0.9751937984496124,
+          0.9767441860465116
+        ],
+        "auc_mean": 0.9762273901808785,
+        "auc_min": 0.9751937984496124,
+        "auc_max": 0.9767441860465116
+      }
+    },
+    "comparisons": {
+      "resnet50_finetuned_vs_radiometric_rule": {
+        "difference": 0.017054263565891348,
+        "ci": [
+          -0.15664728682170542,
+          0.19922480620155036
+        ],
+        "p_value": 0.872
+      },
+      "resnet50_finetuned_vs_radiometric_logreg": {
+        "difference": -0.03488372093023262,
+        "ci": [
+          -0.17441860465116288,
+          0.10232558139534875
+        ],
+        "p_value": 0.627
+      },
+      "resnet50_finetuned_vs_age_logreg": {
+        "difference": -0.4131782945736434,
+        "ci": [
+          -0.5503875968992247,
+          -0.2720736434108527
+        ],
+        "p_value": 0.0
+      },
+      "hybrid_deployed_vs_radiometric_rule": {
+        "difference": 0.041860465116278944,
+        "ci": [
+          -0.09691860465116285,
+          0.1938178294573642
+        ],
+        "p_value": 0.571
+      },
+      "hybrid_deployed_vs_age_logreg": {
+        "difference": -0.3883720930232558,
+        "ci": [
+          -0.5255813953488371,
+          -0.2519186046511629
+        ],
+        "p_value": 0.0
+      }
+    },
+    "incremental_value_over_age": {
+      "resnet50_finetuned": {
+        "n": 73,
+        "lr_statistic": 0.0020311645332853345,
+        "df": 1,
+        "p_value": 0.9640527548781391,
+        "image_coefficient": -0.0398610429797894,
+        "auc_base_in_sample": 0.9767441860465116,
+        "auc_base_plus_image_in_sample": 0.9767441860465116
+      },
+      "hybrid_deployed": {
+        "n": 73,
+        "lr_statistic": 0.09308632008417561,
+        "df": 1,
+        "p_value": 0.760289604180521,
+        "image_coefficient": 0.31545299678799404,
+        "auc_base_in_sample": 0.9767441860465116,
+        "auc_base_plus_image_in_sample": 0.9767441860465116
+      }
+    },
+    "calibration": {
+      "resnet50_finetuned": {
+        "bins": [
+          {
+            "mean_predicted": 0.3438189268112183,
+            "observed": 0.4,
+            "n": 15
+          },
+          {
+            "mean_predicted": 0.5044188520738057,
+            "observed": 0.7142857142857143,
+            "n": 14
+          },
+          {
+            "mean_predicted": 0.6003592173258464,
+            "observed": 0.5333333333333333,
+            "n": 15
+          },
+          {
+            "mean_predicted": 0.6731729507446289,
+            "observed": 0.7857142857142857,
+            "n": 14
+          },
+          {
+            "mean_predicted": 0.7876849333445232,
+            "observed": 0.5333333333333333,
+            "n": 15
+          }
+        ],
+        "calibration_slope": 0.3390958831169529,
+        "calibration_intercept": 0.24364388797471156
+      },
+      "hybrid_deployed": {
+        "bins": [
+          {
+            "mean_predicted": 0.32526024486165345,
+            "observed": 0.5333333333333333,
+            "n": 15
+          },
+          {
+            "mean_predicted": 0.45169445475679565,
+            "observed": 0.5,
+            "n": 14
+          },
+          {
+            "mean_predicted": 0.5275506841966638,
+            "observed": 0.5333333333333333,
+            "n": 15
+          },
+          {
+            "mean_predicted": 0.5848038812870966,
+            "observed": 0.7142857142857143,
+            "n": 14
+          },
+          {
+            "mean_predicted": 0.6672613062571487,
+            "observed": 0.6666666666666666,
+            "n": 15
+          }
+        ],
+        "calibration_slope": 0.5694309098894724,
+        "calibration_intercept": 0.34410422171592364
+      }
+    },
+    "heuristic_t_score_agreement": {
+      "resnet50_finetuned": {
+        "n": 73,
+        "mae": 0.8853553515591035,
+        "bias": -0.44083985046164625,
+        "limits_of_agreement": [
+          -2.475794388646071,
+          1.5941146877227783
+        ],
+        "spearman_rho": 0.11620999094322139,
+        "spearman_p": 0.32753863627825375
+      },
+      "hybrid_deployed": {
+        "n": 73,
+        "mae": 0.8970386336703566,
+        "bias": -0.28556893856934606,
+        "limits_of_agreement": [
+          -2.2870926275191454,
+          1.7159547503804535
+        ],
+        "spearman_rho": 0.12630312959884776,
+        "spearman_p": 0.2869755512822937
+      }
+    }
+  },
+  "figures": {
+    "roc": "roc_curves.png",
+    "calibration": "calibration.png",
+    "t_score": "t_score_agreement.png",
+    "gradcam": "gradcam_examples.png"
+  },
+  "results_dir": "backend/evaluation/results/cv_normal_vs_osteoporosis",
+  "environment": {
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.13.0+cpu",
+    "torchvision": "0.28.0+cpu",
+    "numpy": "2.4.2",
+    "scikit_learn": "1.6.1",
+    "git_commit": "d2f8e79d6a22439187b274b33dc2c5b425f85b05",
+    "git_dirty": true,
+    "torch_threads": 10
+  },
+  "final_model": {
+    "path": "backend/models/resnet50_real_normal_vs_osteoporosis.pt",
+    "sha256": "fdaa2d89c194269e4435411a2915031a3a26639c744307eab6edb907cbf4c50c",
+    "architecture": "torchvision resnet50, fc -> Linear(2048, 2); class 1 = osteoporosis",
+    "preprocessing": "grayscale, bilinear resize 256, center crop 224, replicate to 3 channels, ImageNet mean/std",
+    "input_mode": "full",
+    "load_size": 256,
+    "input_size": 224,
+    "trained_on": "73 images (all included cohort images)"
+  },
+  "runtime_s": 5859.6
+}

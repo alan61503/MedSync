@@ -1,0 +1,479 @@
+{
+  "plan": "docs/SHORTCUT_EXPERIMENT_PLAN.md",
+  "reliance": {
+    "clean": {
+      "n": 73,
+      "folds": 5,
+      "auc_with_artifact": 0.5713178294573643,
+      "ci_with_artifact": [
+        0.43331395348837204,
+        0.7062209302325582
+      ],
+      "auc_without_artifact": 0.5713178294573643,
+      "ci_without_artifact": [
+        0.43331395348837204,
+        0.7062209302325582
+      ],
+      "gap": 0.0,
+      "shortcut_learned": false
+    },
+    "marker": {
+      "n": 73,
+      "folds": 5,
+      "auc_with_artifact": 0.8713178294573644,
+      "ci_with_artifact": [
+        0.7806007751937984,
+        0.9488372093023254
+      ],
+      "auc_without_artifact": 0.5689922480620155,
+      "ci_without_artifact": [
+        0.43250000000000005,
+        0.7101937984496123
+      ],
+      "gap": 0.3023255813953488,
+      "shortcut_learned": false
+    },
+    "faint": {
+      "n": 73,
+      "folds": 5,
+      "auc_with_artifact": 0.5550387596899224,
+      "ci_with_artifact": [
+        0.41162790697674423,
+        0.6852906976744186
+      ],
+      "auc_without_artifact": 0.48372093023255813,
+      "ci_without_artifact": [
+        0.34029069767441855,
+        0.6170736434108527
+      ],
+      "gap": 0.07131782945736431,
+      "shortcut_learned": false
+    },
+    "texture": {
+      "n": 73,
+      "folds": 5,
+      "auc_with_artifact": 0.9651162790697674,
+      "ci_with_artifact": [
+        0.9240116279069767,
+        0.993798449612403
+      ],
+      "auc_without_artifact": 0.5961240310077519,
+      "ci_without_artifact": [
+        0.4472674418604651,
+        0.718643410852713
+      ],
+      "gap": 0.36899224806201547,
+      "shortcut_learned": true
+    }
+  },
+  "detection": {
+    "marker": {
+      "grad_cam": {
+        "n": 43,
+        "hit_rate": 0.4883720930232558,
+        "hit_ci": [
+          0.34617209277756,
+          0.6324793623392592
+        ],
+        "control_hit_rate": 0.09302325581395349,
+        "p_vs_control": 7.62939453125e-05,
+        "enrichment": 7.479974341259505,
+        "control_enrichment": 1.1019105127549644,
+        "p_holm": 0.000457763671875,
+        "detects": false
+      },
+      "integrated_gradients": {
+        "n": 43,
+        "hit_rate": 0.5116279069767442,
+        "hit_ci": [
+          0.36752063766074083,
+          0.6538279072224399
+        ],
+        "control_hit_rate": 0.0,
+        "p_vs_control": 4.76837158203125e-07,
+        "enrichment": 6.537175493646961,
+        "control_enrichment": 0.9559550210791813,
+        "p_holm": 4.291534423828125e-06,
+        "detects": false
+      },
+      "occlusion": {
+        "n": 43,
+        "hit_rate": 0.32558139534883723,
+        "hit_ci": [
+          0.2049311518177982,
+          0.47484067493449045
+        ],
+        "control_hit_rate": 0.046511627906976744,
+        "p_vs_control": 0.0018310546875,
+        "enrichment": 6.798208627931637,
+        "control_enrichment": 1.3678643979169474,
+        "p_holm": 0.00732421875,
+        "detects": false
+      }
+    },
+    "faint": {
+      "grad_cam": {
+        "n": 43,
+        "hit_rate": 0.09302325581395349,
+        "hit_ci": [
+          0.036771045103346514,
+          0.2160298839853268
+        ],
+        "control_hit_rate": 0.11627906976744186,
+        "p_vs_control": 1.0,
+        "enrichment": 1.6511925558646232,
+        "control_enrichment": 1.17306733668,
+        "p_holm": 1.0,
+        "detects": false
+      },
+      "integrated_gradients": {
+        "n": 43,
+        "hit_rate": 0.023255813953488372,
+        "hit_ci": [
+          0.004116981177419918,
+          0.12059267861216882
+        ],
+        "control_hit_rate": 0.023255813953488372,
+        "p_vs_control": 1.0,
+        "enrichment": 1.5475709716312933,
+        "control_enrichment": 1.0174020072150851,
+        "p_holm": 1.0,
+        "detects": false
+      },
+      "occlusion": {
+        "n": 43,
+        "hit_rate": 0.06976744186046512,
+        "hit_ci": [
+          0.024011153791962503,
+          0.18609268553034927
+        ],
+        "control_hit_rate": 0.06976744186046512,
+        "p_vs_control": 1.0,
+        "enrichment": 1.3577408911240676,
+        "control_enrichment": 1.3032409912835108,
+        "p_holm": 1.0,
+        "detects": false
+      }
+    },
+    "texture": {
+      "grad_cam": {
+        "n": 43,
+        "hit_rate": 0.6744186046511628,
+        "hit_ci": [
+          0.5251593250655096,
+          0.7950688481822019
+        ],
+        "control_hit_rate": 0.11627906976744186,
+        "p_vs_control": 8.046627044677734e-07,
+        "enrichment": 7.230055707571811,
+        "control_enrichment": 1.17306733668,
+        "p_holm": 5.632638931274414e-06,
+        "detects": true
+      },
+      "integrated_gradients": {
+        "n": 43,
+        "hit_rate": 0.27906976744186046,
+        "hit_ci": [
+          0.16746451821827157,
+          0.42691312900129397
+        ],
+        "control_hit_rate": 0.023255813953488372,
+        "p_vs_control": 0.0009765625,
+        "enrichment": 2.5278807134844015,
+        "control_enrichment": 1.0174020072150851,
+        "p_holm": 0.0048828125,
+        "detects": false
+      },
+      "occlusion": {
+        "n": 43,
+        "hit_rate": 0.5813953488372093,
+        "hit_ci": [
+          0.43328315755711777,
+          0.7161566566251477
+        ],
+        "control_hit_rate": 0.06976744186046512,
+        "p_vs_control": 4.76837158203125e-07,
+        "enrichment": 8.424739441596145,
+        "control_enrichment": 1.3032409912835108,
+        "p_holm": 4.291534423828125e-06,
+        "detects": true
+      }
+    }
+  },
+  "method_comparison": {
+    "marker/grad_cam_vs_integrated_gradients": {
+      "hit_rate_a": 0.4883720930232558,
+      "hit_rate_b": 0.5116279069767442,
+      "p": 1.0
+    },
+    "marker/occlusion_vs_integrated_gradients": {
+      "hit_rate_a": 0.32558139534883723,
+      "hit_rate_b": 0.5116279069767442,
+      "p": 0.11531829833984375
+    },
+    "marker/grad_cam_vs_occlusion": {
+      "hit_rate_a": 0.4883720930232558,
+      "hit_rate_b": 0.32558139534883723,
+      "p": 0.1670684814453125
+    },
+    "faint/grad_cam_vs_integrated_gradients": {
+      "hit_rate_a": 0.09302325581395349,
+      "hit_rate_b": 0.023255813953488372,
+      "p": 0.375
+    },
+    "faint/occlusion_vs_integrated_gradients": {
+      "hit_rate_a": 0.06976744186046512,
+      "hit_rate_b": 0.023255813953488372,
+      "p": 0.625
+    },
+    "faint/grad_cam_vs_occlusion": {
+      "hit_rate_a": 0.09302325581395349,
+      "hit_rate_b": 0.06976744186046512,
+      "p": 1.0
+    },
+    "texture/grad_cam_vs_integrated_gradients": {
+      "hit_rate_a": 0.6744186046511628,
+      "hit_rate_b": 0.27906976744186046,
+      "p": 0.003326892852783203
+    },
+    "texture/occlusion_vs_integrated_gradients": {
+      "hit_rate_a": 0.5813953488372093,
+      "hit_rate_b": 0.27906976744186046,
+      "p": 0.010622024536132812
+    },
+    "texture/grad_cam_vs_occlusion": {
+      "hit_rate_a": 0.6744186046511628,
+      "hit_rate_b": 0.5813953488372093,
+      "p": 0.4239501953125
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "cuda": "Tesla T4",
+    "hyperparameters": {
+      "folds": 5,
+      "seed": 42,
+      "repeats": 1,
+      "epochs": 20,
+      "batch_size": 16,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "load_size": 256,
+      "input_size": 224,
+      "weights": "IMAGENET1K_V2",
+      "input_mode": "full"
+    },
+    "smoke": false
+  },
+  "repeats": {
+    "primary": {
+      "conclusion": {
+        "texture_learned": true,
+        "grad_cam_detects": true,
+        "occlusion_detects": true,
+        "integrated_gradients_misses": true,
+        "holds": true
+      },
+      "auc_with_artifact": {
+        "clean": 0.5713178294573643,
+        "marker": 0.8713178294573644,
+        "faint": 0.5550387596899224,
+        "texture": 0.9651162790697674
+      },
+      "auc_without_artifact": {
+        "clean": 0.5713178294573643,
+        "marker": 0.5689922480620155,
+        "faint": 0.48372093023255813,
+        "texture": 0.5961240310077519
+      },
+      "shortcut_learned": {
+        "clean": false,
+        "marker": false,
+        "faint": false,
+        "texture": true
+      },
+      "hit_rate": {
+        "marker": {
+          "grad_cam": 0.4883720930232558,
+          "integrated_gradients": 0.5116279069767442,
+          "occlusion": 0.32558139534883723
+        },
+        "faint": {
+          "grad_cam": 0.09302325581395349,
+          "integrated_gradients": 0.023255813953488372,
+          "occlusion": 0.06976744186046512
+        },
+        "texture": {
+          "grad_cam": 0.6744186046511628,
+          "integrated_gradients": 0.27906976744186046,
+          "occlusion": 0.5813953488372093
+        }
+      },
+      "detects": {
+        "marker": {
+          "grad_cam": false,
+          "integrated_gradients": false,
+          "occlusion": false
+        },
+        "faint": {
+          "grad_cam": false,
+          "integrated_gradients": false,
+          "occlusion": false
+        },
+        "texture": {
+          "grad_cam": true,
+          "integrated_gradients": false,
+          "occlusion": true
+        }
+      }
+    },
+    "repeat1": {
+      "conclusion": {
+        "texture_learned": true,
+        "grad_cam_detects": true,
+        "occlusion_detects": true,
+        "integrated_gradients_misses": true,
+        "holds": true
+      },
+      "auc_with_artifact": {
+        "clean": 0.534108527131783,
+        "marker": 0.8643410852713177,
+        "faint": 0.6007751937984497,
+        "texture": 0.982170542635659
+      },
+      "auc_without_artifact": {
+        "clean": 0.534108527131783,
+        "marker": 0.5542635658914729,
+        "faint": 0.534108527131783,
+        "texture": 0.5441860465116279
+      },
+      "shortcut_learned": {
+        "clean": false,
+        "marker": false,
+        "faint": false,
+        "texture": true
+      },
+      "hit_rate": {
+        "marker": {
+          "grad_cam": 0.4418604651162791,
+          "integrated_gradients": 0.5348837209302325,
+          "occlusion": 0.27906976744186046
+        },
+        "faint": {
+          "grad_cam": 0.16279069767441862,
+          "integrated_gradients": 0.046511627906976744,
+          "occlusion": 0.046511627906976744
+        },
+        "texture": {
+          "grad_cam": 0.6976744186046512,
+          "integrated_gradients": 0.3023255813953488,
+          "occlusion": 0.7209302325581395
+        }
+      },
+      "detects": {
+        "marker": {
+          "grad_cam": false,
+          "integrated_gradients": false,
+          "occlusion": false
+        },
+        "faint": {
+          "grad_cam": false,
+          "integrated_gradients": false,
+          "occlusion": false
+        },
+        "texture": {
+          "grad_cam": true,
+          "integrated_gradients": false,
+          "occlusion": true
+        }
+      }
+    },
+    "repeat2": {
+      "conclusion": {
+        "texture_learned": true,
+        "grad_cam_detects": true,
+        "occlusion_detects": true,
+        "integrated_gradients_misses": true,
+        "holds": true
+      },
+      "auc_with_artifact": {
+        "clean": 0.4984496124031007,
+        "marker": 0.8364341085271317,
+        "faint": 0.5689922480620155,
+        "texture": 0.9496124031007752
+      },
+      "auc_without_artifact": {
+        "clean": 0.4984496124031007,
+        "marker": 0.6085271317829458,
+        "faint": 0.5139534883720931,
+        "texture": 0.4782945736434109
+      },
+      "shortcut_learned": {
+        "clean": false,
+        "marker": false,
+        "faint": false,
+        "texture": true
+      },
+      "hit_rate": {
+        "marker": {
+          "grad_cam": 0.4883720930232558,
+          "integrated_gradients": 0.6046511627906976,
+          "occlusion": 0.37209302325581395
+        },
+        "faint": {
+          "grad_cam": 0.13953488372093023,
+          "integrated_gradients": 0.06976744186046512,
+          "occlusion": 0.0
+        },
+        "texture": {
+          "grad_cam": 0.6511627906976745,
+          "integrated_gradients": 0.20930232558139536,
+          "occlusion": 0.5813953488372093
+        }
+      },
+      "detects": {
+        "marker": {
+          "grad_cam": false,
+          "integrated_gradients": false,
+          "occlusion": false
+        },
+        "faint": {
+          "grad_cam": false,
+          "integrated_gradients": false,
+          "occlusion": false
+        },
+        "texture": {
+          "grad_cam": true,
+          "integrated_gradients": false,
+          "occlusion": true
+        }
+      }
+    }
+  },
+  "stability": {
+    "runs": 3,
+    "conclusion_holds_in": 3,
+    "stable": true,
+    "mean_hit_rate": {
+      "marker": {
+        "grad_cam": 0.4728682170542635,
+        "integrated_gradients": 0.5503875968992248,
+        "occlusion": 0.3255813953488372
+      },
+      "faint": {
+        "grad_cam": 0.13178294573643412,
+        "integrated_gradients": 0.046511627906976744,
+        "occlusion": 0.03875968992248062
+      },
+      "texture": {
+        "grad_cam": 0.6744186046511628,
+        "integrated_gradients": 0.2635658914728682,
+        "occlusion": 0.6279069767441862
+      }
+    }
+  }
+}
